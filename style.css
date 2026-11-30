@@ -3,7 +3,7 @@
    Blocks below are NOT in display order — the running order and its
    numbering live in index.html. Find a block by name.
    A shared frame (topbar, hero, section labels, footer) holds
-   twelve bespoke section cards, each styled as the kind of thing
+   thirteen bespoke section cards, each styled as the kind of thing
    the project actually is. Plain CSS, no build step.
    ============================================================ */
 
@@ -264,6 +264,90 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
            box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 0 40px rgba(0,229,255,.05);
            image-rendering:auto;}
 
+/* ============ Everybody — cut-and-paste photocopied zine ============ */
+/* Black ink on cream stock: torn top/bottom edges, a ransom-note title,
+   the page taped down with masking tape. Deliberately colourless.
+   zine.js turns pages (scroll-snap underneath) and drives the zoom. */
+.zine{--rk:#1b1a1f;--stock:#f8f3e6;--newsprint:#e2ddd0;--tape:rgba(226,214,184,.86);
+      filter:drop-shadow(0 14px 22px rgba(23,20,15,.16));}
+.zine__sheet{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .12 0 0 0 0 .1 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--stock);color:var(--rk);
+      clip-path:polygon(0.0% 5px,2.27% 2px,4.55% 6px,6.82% 0px,9.09% 1px,11.36% 8px,13.64% 1px,15.91% 5px,18.18% 0px,20.45% 8px,22.73% 3px,25.0% 0px,27.27% 1px,29.55% 6px,31.82% 6px,34.09% 1px,36.36% 3px,38.64% 1px,40.91% 8px,43.18% 6px,45.45% 0px,47.73% 1px,50.0% 3px,52.27% 0px,54.55% 6px,56.82% 0px,59.09% 3px,61.36% 0px,63.64% 8px,65.91% 2px,68.18% 4px,70.45% 6px,72.73% 2px,75.0% 8px,77.27% 1px,79.55% 4px,81.82% 8px,84.09% 2px,86.36% 1px,88.64% 3px,90.91% 5px,93.18% 1px,95.45% 8px,97.73% 1px,100.0% 0px,100.0% calc(100% - 3px),97.73% calc(100% - 7px),95.45% calc(100% - 8px),93.18% calc(100% - 6px),90.91% calc(100% - 5px),88.64% calc(100% - 7px),86.36% calc(100% - 7px),84.09% calc(100% - 5px),81.82% calc(100% - 4px),79.55% calc(100% - 3px),77.27% calc(100% - 2px),75.0% calc(100% - 3px),72.73% calc(100% - 1px),70.45% calc(100% - 4px),68.18% calc(100% - 8px),65.91% calc(100% - 7px),63.64% calc(100% - 5px),61.36% calc(100% - 7px),59.09% calc(100% - 4px),56.82% calc(100% - 1px),54.55% calc(100% - 1px),52.27% calc(100% - 8px),50.0% calc(100% - 6px),47.73% calc(100% - 2px),45.45% calc(100% - 5px),43.18% calc(100% - 2px),40.91% calc(100% - 7px),38.64% calc(100% - 6px),36.36% calc(100% - 0px),34.09% calc(100% - 1px),31.82% calc(100% - 8px),29.55% calc(100% - 5px),27.27% calc(100% - 5px),25.0% calc(100% - 5px),22.73% calc(100% - 7px),20.45% calc(100% - 7px),18.18% calc(100% - 1px),15.91% calc(100% - 1px),13.64% calc(100% - 4px),11.36% calc(100% - 7px),9.09% calc(100% - 1px),6.82% calc(100% - 0px),4.55% calc(100% - 4px),2.27% calc(100% - 7px),0.0% calc(100% - 4px));
+      padding:clamp(2rem,4vw,2.8rem) clamp(1.2rem,3.5vw,2.4rem);
+      display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;
+      box-shadow:inset 0 0 0 1px rgba(27,26,31,.06),inset 0 0 90px rgba(27,26,31,.13);}
+.zine__text,.zine__reader{position:relative;z-index:1;}
+
+/* ransom-note title: every letter cut from a different page */
+.zine__title{display:flex;flex-wrap:nowrap;gap:.08em;margin:0 0 1.4rem;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1;}
+.zine__title span{display:inline-block;padding:.08em .14em .04em;box-shadow:2px 3px 0 rgba(27,26,31,.28);}
+.zine__title span:nth-child(1){font-family:var(--news);font-weight:900;background:var(--rk);color:var(--stock);transform:rotate(-4deg);}
+.zine__title span:nth-child(2){font-family:var(--sans);font-weight:800;background:#fff;color:var(--rk);transform:rotate(3deg) translateY(.06em);}
+.zine__title span:nth-child(3){font-family:var(--pixel);font-size:1.15em;background:var(--newsprint);color:var(--rk);transform:rotate(-2deg);}
+.zine__title span:nth-child(4){font-family:var(--serif);font-style:italic;background:var(--rk);color:#fff;transform:rotate(5deg) translateY(-.05em);}
+.zine__title span:nth-child(5){font-family:var(--mono);font-weight:600;background:#fff;color:var(--rk);border:1.5px solid var(--rk);transform:rotate(-3deg) translateY(.08em);}
+.zine__title span:nth-child(6){font-family:var(--news);font-style:italic;font-weight:700;background:var(--newsprint);color:var(--rk);transform:rotate(2deg);}
+.zine__title span:nth-child(7){font-family:var(--sans);font-weight:800;background:var(--rk);color:var(--stock);border-radius:50%;padding:.08em .2em .04em;transform:rotate(-6deg);}
+.zine__title span:nth-child(8){font-family:var(--serif);font-weight:600;background:#fff;color:var(--rk);transform:rotate(4deg) translateY(.05em);}
+.zine__title span:nth-child(9){font-family:var(--mono);font-weight:500;background:var(--newsprint);color:var(--rk);transform:rotate(-2deg) translateY(-.04em);}
+
+.zine__text p{font-family:var(--mono);font-size:.84rem;line-height:1.7;color:#2b2930;margin:0 0 1rem;max-width:52ch;
+      background:#fffdf8;padding:.75rem .95rem;box-shadow:1px 2px 0 rgba(27,26,31,.14),0 6px 14px rgba(27,26,31,.07);}
+.zine__text p:nth-of-type(1){transform:rotate(-.7deg);}
+.zine__text p:nth-of-type(2){transform:rotate(.6deg) translateX(.4rem);}
+.zine__text p a{color:var(--rk);text-decoration-thickness:1.5px;text-underline-offset:3px;}
+.zine__text p a:hover{background:var(--rk);color:var(--stock);text-decoration:none;}
+.zine__text .zine__note{position:relative;font-size:.72rem;color:#5a5560;background:none;box-shadow:none;transform:none;padding:.75rem 0 0;
+      border-top:1.5px dashed var(--rk);margin-top:1.4rem;}
+.zine__text .zine__note::before{content:"\2702\FE0E";position:absolute;left:-.2rem;top:-.78rem;font-size:1rem;line-height:1;
+      background:var(--stock);padding:0 .25rem;color:var(--rk);}
+
+/* the page, taped down */
+.zine__reader{display:flex;flex-direction:column;align-items:center;}
+.zine__reader:focus-visible{outline-offset:6px;}
+.zine__frame{position:relative;width:min(100%,400px);background:#fff;transform:rotate(1.6deg);
+      box-shadow:0 2px 3px rgba(27,26,31,.12),0 12px 28px rgba(27,26,31,.22);}
+.zine__frame::before,.zine__frame::after{content:"";position:absolute;top:-12px;width:96px;height:28px;z-index:2;pointer-events:none;
+      background:var(--tape);box-shadow:0 1px 2px rgba(27,26,31,.12);
+      clip-path:polygon(0 8%,4% 0,9% 10%,14% 2%,86% 0,91% 9%,96% 1%,100% 10%,98% 90%,93% 100%,88% 92%,83% 100%,12% 100%,7% 91%,3% 100%,1% 92%);}
+.zine__frame::before{left:-26px;transform:rotate(-32deg);}
+.zine__frame::after{right:-26px;transform:rotate(30deg);}
+/* a staple, punched through near the spine */
+.zine__staple{position:absolute;left:14px;top:30%;width:4px;height:34px;z-index:2;pointer-events:none;border-radius:2px;
+      background:linear-gradient(90deg,#8d8a84,#e4e1da 45%,#9a968f);box-shadow:1px 1px 0 rgba(27,26,31,.25);}
+.zine__staple--b{top:auto;bottom:26%;}
+.zine__track{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.zine__track::-webkit-scrollbar{display:none;}
+.zpage{margin:0;flex:0 0 100%;scroll-snap-align:center;}
+.zpage img{width:100%;height:auto;display:block;}
+
+/* controls: little cut-out paper chips */
+.zine__ctrl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem .55rem;margin-top:1.9rem;}
+.zine__btn{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1;
+      padding:.62rem .9rem;border:2px solid var(--rk);background:#fff;color:var(--rk);cursor:pointer;text-decoration:none;
+      box-shadow:3px 3px 0 var(--rk);transition:transform .12s,box-shadow .12s,background .12s;}
+.zine__btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--rk);}
+.zine__btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rk);}
+.zine__btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:3px 3px 0 var(--rk);}
+.zine__btn--nav{font-size:.95rem;padding:.48rem .7rem;}
+.zine__btn--zoom{transform:rotate(-2deg);}
+.zine__btn--dl{background:var(--rk);color:var(--stock);transform:rotate(1.5deg);}
+.zine__btn--zoom:hover{transform:rotate(-2deg) translate(-1px,-1px);}
+.zine__btn--dl:hover{transform:rotate(1.5deg) translate(-1px,-1px);}
+.zine__count{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;min-width:6.5rem;text-align:center;}
+/* without JS the pages still swipe; only the download is useful */
+.zine__reader:not(.is-ready) .zine__btn:not(.zine__btn--dl),.zine__reader:not(.is-ready) .zine__count{display:none;}
+
+/* zoom: the current page, big, on a dark ground */
+.zine__zoom{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;}
+.zine__zoom::backdrop{background:rgba(20,18,16,.88);}
+.zine__zoom[open]{display:flex;flex-direction:column;align-items:center;gap:1rem;}
+.zine__zoom img{display:block;height:auto;max-height:calc(100vh - 7rem);max-height:calc(100dvh - 7rem);width:auto;max-width:94vw;
+      background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5);}
+.zine__zctrl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.55rem;}
+.zine__zctrl .zine__count{color:#fff;}
+.zine__btn--close{background:var(--rk);color:#fff;border-color:#fff;box-shadow:3px 3px 0 rgba(255,255,255,.35);}
+.zine__btn--close:hover{box-shadow:4px 4px 0 rgba(255,255,255,.35);}
+
 /* ============ Carousel (used inside The Vigil) ============ */
 .carousel{position:relative;}
 .carousel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
@@ -284,7 +368,7 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 
 /* ---------- responsive ---------- */
 @media(max-width:820px){
-  .ph__body,.ik__body,.la,.crt,.quiz,.cy,.paint__canvas,.pol,.arc,.news,.tac{grid-template-columns:1fr;}
+  .ph__body,.ik__body,.la,.crt,.quiz,.cy,.paint__canvas,.pol,.arc,.news,.tac,.zine__sheet{grid-template-columns:1fr;}
   .pod__player{flex-direction:column;align-items:flex-start;}
   .ik__diagram{position:static;}
   .crt__view{order:-1;}

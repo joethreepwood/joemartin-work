@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20260918a">
+  <link rel="stylesheet" href="style.css?v=20261130h">
 </head>
 <body>
 
@@ -33,7 +33,8 @@
     - Section styles live under clearly-labelled blocks in style.css.
     - Shared frame (topbar, hero, section labels, footer) is at the top.
     - Images are in the images folder; two sections embed YouTube.
-    - The Vigil carousel is wired up by carousel.js.
+    - The Vigil carousel is wired up by carousel.js; the Everybody
+      zine page-turner by zine.js (pages in images/zine, PDF in files).
     ============================================================
   -->
 
@@ -126,9 +127,67 @@
       </div>
     </section>
 
-    <!-- ============ 03 The Vigil — CRT game panel (with carousel) ============ -->
-    <section class="sec" id="vigil">
+    <!-- ============ 03 Everybody — cut-and-paste photocopied zine (page-turner + zoom in zine.js) ============ -->
+    <section class="sec" id="everybody">
       <div class="label"><span>03</span></div>
+      <div class="zine">
+        <div class="zine__sheet">
+          <div class="zine__text">
+            <h2 class="zine__title" aria-label="Everybody"><span>E</span><span>V</span><span>E</span><span>R</span><span>Y</span><span>B</span><span>O</span><span>D</span><span>Y</span></h2>
+            <p>
+              For a cancelled zine project we were considering at PostHog in 2026 I
+              wrote an earnest not-a-poem about my technical growth since joining the
+              team. It drew on
+              <a href="https://posthog.com/blog/a-non-coders-thoughts-on-everybody-codes-culture" target="_blank" rel="noopener">a series of blogposts</a>
+              I wrote, but dialled up the pretentiousness. Going from someone who knew
+              just a smattering of HTML to someone comfortable shipping into the product
+              has been quite the journey for me.
+            </p>
+            <p>
+              We ended up not using the piece, but my colleague <a href="https://daniel-hawkins.format.com/" target="_blank" rel="noopener">Daniel Hawkins</a> used it
+              to create a mock-up zine for our next zine project. This is that mock-up.
+            </p>
+            <p class="zine__note">The last page of the PDF is a print sheet, if you&rsquo;d like to fold your own.</p>
+          </div>
+
+          <div class="zine__reader" data-zine tabindex="0" aria-roledescription="carousel" aria-label="Everybody, an eight-page zine">
+            <div class="zine__frame">
+              <span class="zine__staple" aria-hidden="true"></span><span class="zine__staple zine__staple--b" aria-hidden="true"></span>
+              <div class="zine__track" data-ztrack>
+              <figure class="zpage"><img src="images/zine/everybody-1.jpg" width="614" height="795" alt="Cover: an ink drawing of an arcade cabinet with the marquee ‘Everyone CODES’ and the word ‘Everybody’ on its screen."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-2.jpg" width="614" height="794" loading="lazy" alt="Page 2: It’s early morning in June, 2021. I’m a technical marketer at a tech startup, and I’m scared. It’s my second day. The CEO has finished telling me all about the ‘everybody codes’ culture. What first felt like a promise of technical ambition is now landing like a threat. My basic HTML, enough to make me the most technical marketer on most teams, doesn’t translate here. This world works on git commits, PRs, and other things I don’t fully understand. The CEO shows me how to get a live preview of the site running locally. Something to do with localhost and ports. I just want it to work like it has everywhere else. I just want a developer to do it for me. How hard can it be, though? Handwritten: After all, everybody codes."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-3.jpg" width="614" height="794" loading="lazy" alt="Page 3: It’s late afternoon in June, 2021. I’m trying to write a blog post, and it’s taken an hour of YouTube just to set up my IDE. Now I’m stuck on why localhost:8001 isn’t working, what Yarn is and why it’s broken. My screen is a black ocean marked by multi-colored streaks of machine text I don’t understand. Beneath it, the terminal churns like a rough tide. You can only really ask the internet for help if you know enough to describe what’s wrong. So I reach out to an engineer, half my age and already fluent. He spends an hour on a screen share showing me what to do, assuring me it doesn’t matter if I get things wrong. It’s how you learn, he says. Beneath a drawn wave, handwritten: Everybody makes mistakes."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-4.jpg" width="614" height="794" loading="lazy" alt="Page 4: It’s a bland day in May, 2022. I finish reviewing a PR, then switch back to my branch to finish another blog post: an earnest diary of terminal commands and small wisdoms for new joiners. We don’t say everybody codes anymore. Now we say we get things done. But we still use GitHub, and I haven’t thought of WordPress in months. Outside work, I’m building an arcade cabinet that runs on nostalgia, an SD card of old ROMs, and open-source repos I’ve stitched together with help from Reddit. A safe place for all those mistakes to accrue. At work there’s a Slack channel just for asking for help. I tell new joiners to use it whenever they feel stuck (except we don’t say stuck, we say blocked). They’ll feel like they’re asking stupid questions. Handwritten: That’s OK. Everybody does."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-5.jpg" width="614" height="794" loading="lazy" alt="Page 5: It’s hot at the company retreat in June 2025, but I don’t notice. I’m curved like a seashell over my laptop, explaining how I just shipped something in minutes: a videogame on an Arduino board. Look, I say. Tap the button and your little ASCII character jumps forward. This gadget wasn’t built for this, but you’ve got to be ready to break things, to make mistakes. I didn’t make any mistakes with this, though. It was basically a one-shot with Cursor. Load it with context, massage the prompt in ChatGPT, watch it go. Three minutes, two AIs, one prompt. My colleague asks if I can teach her. Of course I can. Handwritten: Everybody should try it."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-6.jpg" width="614" height="795" loading="lazy" alt="Page 6: It’s tomorrow, and my eyes hurt. I’ve been up for hours in the glow of Claude Code and I still can’t figure it out. I’ve re-prompted, yelled in all caps, started over twice. Every fix here breaks something there. A drawing of arrow keys, with an arrow looping from left round to up. It should be simple. I just want it to work like Ultima, I tell the machine. Make it so UP and RIGHT moves me diagonally. Make every dungeon escapable. Make it harder as I play. I just want it to work like it did before. I just want you to make it for me."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-7.jpg" width="614" height="795" loading="lazy" alt="Page 7: A drawing of a stack of coins beside a coin stamped with a little robot, speeding away. Eventually I’ll stop aiming with vibes and start writing boundaries. I’ll ask it to plan before it acts, to write tests, to cap its tokens. They’ll say this is how we code now: steering machines we don’t fully understand. Soon I’ll have to stop messing with this. I’ll log on and crunch through emails, tab the autocompletes where I can and type where I can’t. Claude will fix PRs. ChatGPT will polish my exec reports. Slack will summarize the discussions, and I’ll skim the news to see what I need to learn to keep up with the next model."></figure>
+              <figure class="zpage"><img src="images/zine/everybody-8.jpg" width="614" height="795" loading="lazy" alt="Back cover: a close-up of the ‘Everyone CODES’ arcade cabinet. On its screen: I’m a technical marketer at a tech startup, and I’m still scared. But that’s OK. Handwritten: Everybody is."></figure>
+              </div>
+            </div>
+            <div class="zine__ctrl">
+              <button class="zine__btn zine__btn--nav" type="button" data-zprev aria-label="Previous page">&larr;</button>
+              <span class="zine__count" data-zcount aria-hidden="true">Cover</span>
+              <button class="zine__btn zine__btn--nav" type="button" data-znext aria-label="Next page">&rarr;</button>
+              <button class="zine__btn zine__btn--zoom" type="button" data-zzoom>Zoom</button>
+              <a class="zine__btn zine__btn--dl" href="files/everybody-zine.pdf" download>Download PDF</a>
+            </div>
+            <dialog class="zine__zoom" data-zdialog aria-label="Zoomed zine page">
+              <img data-zimg alt="">
+              <div class="zine__zctrl">
+                <button class="zine__btn zine__btn--nav" type="button" data-zzprev aria-label="Previous page">&larr;</button>
+                <span class="zine__count" data-zzcount aria-hidden="true"></span>
+                <button class="zine__btn zine__btn--nav" type="button" data-zznext aria-label="Next page">&rarr;</button>
+                <button class="zine__btn zine__btn--close" type="button" data-zclose>Close</button>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 The Vigil — CRT game panel (with carousel) ============ -->
+    <section class="sec" id="vigil">
+      <div class="label"><span>04</span></div>
       <div class="crt">
         <div class="crt__txt">
           <h2>THE VIGIL</h2>
@@ -163,9 +222,9 @@
       </div>
     </section>
 
-    <!-- ============ 04 Null Sector — playable in the browser ============ -->
+    <!-- ============ 05 Null Sector — playable in the browser ============ -->
     <section class="sec" id="null-sector">
-      <div class="label"><span>04</span></div>
+      <div class="label"><span>05</span></div>
       <div class="tac">
         <div class="tac__text">
           <h2>Null Sector</h2>
@@ -189,9 +248,9 @@
       </div>
     </section>
 
-    <!-- ============ 05 Fractured Skyline — cyberpunk ============ -->
+    <!-- ============ 06 Fractured Skyline — cyberpunk ============ -->
     <section class="sec" id="fractured-skyline">
-      <div class="label"><span>05</span></div>
+      <div class="label"><span>06</span></div>
       <div class="cy">
         <div class="cy__text">
           <h2>Fractured Skyline</h2>
@@ -217,9 +276,9 @@
       </div>
     </section>
 
-    <!-- ============ 06 Games preservation — archive case file ============ -->
+    <!-- ============ 07 Games preservation — archive case file ============ -->
     <section class="sec" id="preservation">
-      <div class="label"><span>06</span></div>
+      <div class="label"><span>07</span></div>
       <div class="arc">
         <div class="arc__text">
         <h2>Games preservation</h2>
@@ -255,9 +314,9 @@
       </div>
     </section>
 
-    <!-- ============ 07 Crywankface — itch.io page ============ -->
+    <!-- ============ 08 Crywankface — itch.io page ============ -->
     <section class="sec" id="crywankface">
-      <div class="label"><span>07</span></div>
+      <div class="label"><span>08</span></div>
       <div class="paint">
         <div class="paint__title"><span class="paint__name">crywankface.bmp &ndash; Paint</span><span class="paint__winbtns" aria-hidden="true"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
         <div class="paint__menu" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Colors</span><span>Help</span></div>
@@ -291,9 +350,9 @@
       </div>
     </section>
 
-    <!-- ============ 08 Split Decision — quiz ============ -->
+    <!-- ============ 09 Split Decision — quiz ============ -->
     <section class="sec" id="split-decision">
-      <div class="label"><span>08</span></div>
+      <div class="label"><span>09</span></div>
       <div class="quiz">
         <div class="quiz__text">
           <h2>Split Decision</h2>
@@ -331,9 +390,9 @@
       </div>
     </section>
 
-    <!-- ============ 09 Laundrapp — app store card ============ -->
+    <!-- ============ 10 Laundrapp — app store card ============ -->
     <section class="sec" id="laundrapp">
-      <div class="label"><span>09</span></div>
+      <div class="label"><span>10</span></div>
       <div class="la">
         <div class="la__l">
           <div class="la__head">
@@ -358,9 +417,9 @@
       </div>
     </section>
 
-    <!-- ============ 10 Pollen — neon on foliage ============ -->
+    <!-- ============ 11 Pollen — neon on foliage ============ -->
     <section class="sec" id="pollen">
-      <div class="label"><span>10</span></div>
+      <div class="label"><span>11</span></div>
       <div class="pol">
         <div class="pol__in">
           <h2>Pollen</h2>
@@ -383,9 +442,9 @@
       </div>
     </section>
 
-    <!-- ============ 11 Unlimited Hyperbole — podcast player ============ -->
+    <!-- ============ 12 Unlimited Hyperbole — podcast player ============ -->
     <section class="sec" id="hyperbole">
-      <div class="label"><span>11</span></div>
+      <div class="label"><span>12</span></div>
       <div class="pod">
         <div class="pod__player">
           <div class="pod__art"><img src="images/unlimited-hyperbole.jpg" alt="Unlimited Hyperbole" loading="lazy"></div>
@@ -423,9 +482,9 @@
       </div>
     </section>
 
-    <!-- ============ 12 Editorial work — newsprint ============ -->
+    <!-- ============ 13 Editorial work — newsprint ============ -->
     <section class="sec" id="editorial">
-      <div class="label"><span>12</span></div>
+      <div class="label"><span>13</span></div>
       <div class="news">
         <div class="news__body">
           <div class="news__mast"><span class="name">Joe Martin</span><span class="rule"></span></div>
@@ -469,6 +528,7 @@
   </footer>
 
   <script src="carousel.js?v=20260729g" defer></script>
-  <script src="analytics.js?v=20260729g" defer></script>
+  <script src="zine.js?v=20261130b" defer></script>
+  <script src="analytics.js?v=20261130a" defer></script>
 </body>
 </html>

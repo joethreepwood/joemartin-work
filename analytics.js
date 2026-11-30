@@ -78,6 +78,8 @@
         link_class: a.className || null,
         project: project
       });
+    } else if (/\.pdf([?#]|$)/i.test(href)) {
+      window.jmTrack('file_downloaded', { file: href, project: project });
     } else if (/(^|\/)game\.html/i.test(href)) {
       window.jmTrack('game_cta_clicked', { project: project, from: location.pathname });
     } else if (/^mailto:/i.test(href)) {
