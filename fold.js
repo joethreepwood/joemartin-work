@@ -1,9 +1,10 @@
 /* Folded sections.
    Every project section starts as a short slice of its own world: its
    background (and any chrome, like the browser bar or Paint title bar)
-   with just a title and a one-word summary on top. Sections open in turn
-   as you scroll down to them, or straight away when clicked. Once open
-   they stay open.
+   with a title, a one-word summary and a chevron on top. Clicking the
+   slice opens it; the "Open all" button above the first section opens
+   the lot. Links to a section (#vigil) open it too, and printing opens
+   everything. Once open, a section stays open.
 
    The <head> sets html.js-fold before first paint so nothing flashes
    open; if this script never runs, a timer there removes the class and
@@ -18,16 +19,35 @@
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sections = Array.prototype.slice.call(document.querySelectorAll('section.sec[data-title]'));
+  if (!sections.length) return;
+  var allBtn = null;
 
-  function track(sec, how) {
-    if (window.jmTrack) window.jmTrack('section_opened', { project: sec.id, how: how });
+  function chevron() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M3.5 6l4.5 4.5L12.5 6');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function track(name, props) {
+    if (window.jmTrack) window.jmTrack(name, props);
+  }
+
+  function allOpen() {
+    return sections.every(function (sec) { return sec.classList.contains('is-open'); });
   }
 
   function open(sec, how, opts) {
     if (sec.classList.contains('is-open')) return;
+    opts = opts || {};
     var world = sec.querySelector('.sec__world');
     var before = sec.getBoundingClientRect();
-    var instant = reduced || (opts && opts.instant) || before.top < 0;
+    var instant = reduced || opts.instant || before.top < 0;
 
     if (instant) {
       sec.classList.add('is-open', 'is-instant');
@@ -56,10 +76,10 @@
 
     var btn = sec.querySelector('.sec__open');
     if (btn) btn.setAttribute('aria-expanded', 'true');
-    if (io) io.unobserve(sec);
     // let the carousel / zine reader re-measure now they're visible
     window.dispatchEvent(new Event('resize'));
-    track(sec, how);
+    if (!opts.quiet) track('section_opened', { project: sec.id, how: how });
+    if (allBtn && allOpen()) allBtn.parentNode.classList.add('is-done');
   }
 
   // build the slice header for each section
@@ -92,14 +112,16 @@
     var k = document.createElement('span');
     k.className = 'sec__k';
     k.textContent = sec.dataset.kind;
-    var plus = document.createElement('span');
-    plus.className = 'sec__plus';
-    plus.setAttribute('aria-hidden', 'true');
-    plus.textContent = '+';
+    var chev = document.createElement('span');
+    chev.className = 'sec__chev';
+    chev.appendChild(chevron());
 
-    btn.appendChild(t);
-    btn.appendChild(k);
-    btn.appendChild(plus);
+    var tk = document.createElement('span');               // title + kind wrap together; the chevron stays right
+    tk.className = 'sec__tk';
+    tk.appendChild(t);
+    tk.appendChild(k);
+    btn.appendChild(tk);
+    btn.appendChild(chev);
     btn.addEventListener('click', function () {
       open(sec, 'click');
       // hand focus to the opened section so keyboard users land in it
@@ -109,36 +131,44 @@
     sec.insertBefore(btn, sec.firstChild);
   });
 
+  // "Open all", above the first section, lined up with the chevrons below it
+  var bar = document.createElement('div');
+  bar.className = 'fold-all';
+  allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'fold-all__btn';
+  allBtn.appendChild(document.createTextNode('Open all'));
+  allBtn.appendChild(chevron());
+  allBtn.addEventListener('click', function () {
+    var shut = sections.filter(function (sec) { return !sec.classList.contains('is-open'); });
+    track('sections_opened_all', { count: shut.length });
+    // a quick cascade down the page; the ones on screen ripple open in order
+    shut.forEach(function (sec, i) {
+      if (reduced) open(sec, 'all', { quiet: true });
+      else setTimeout(function () { open(sec, 'all', { quiet: true }); }, i * 55);
+    });
+    // the button goes once everything's open; hand focus to the first project
+    var first = sections[0];
+    first.setAttribute('tabindex', '-1');
+    first.focus({ preventScroll: true });
+  });
+  bar.appendChild(allBtn);
+  sections[0].parentNode.insertBefore(bar, sections[0]);
+
   // a link straight to a section (or a later hash change) opens it
   function openFromHash() {
     var id = location.hash.slice(1);
     var sec = id && document.getElementById(id);
     if (!sec || !sec.matches('section.sec[data-title]')) return;
-    // open everything above it first, so nothing above can grow and shove it away
-    for (var i = 0; i <= sections.indexOf(sec); i++) {
-      open(sections[i], sections[i] === sec ? 'link' : 'skipped', { instant: true });
-    }
+    open(sec, 'link', { instant: true });
     var land = function () { sec.scrollIntoView({ block: 'start' }); };
     requestAnimationFrame(land);
     setTimeout(land, 350);
   }
 
-  // open in turn as each slice rises into the top two-thirds of the screen
-  var io = null;
-  if ('IntersectionObserver' in window) {
-    io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) open(en.target, 'scroll');
-      });
-    }, { rootMargin: '0px 0px -33% 0px', threshold: 0 });
-    sections.forEach(function (sec) { io.observe(sec); });
-  } else {
-    sections.forEach(function (sec) { open(sec, 'fallback', { instant: true }); });
-  }
-
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
   window.addEventListener('beforeprint', function () {
-    sections.forEach(function (sec) { open(sec, 'print', { instant: true }); });
+    sections.forEach(function (sec) { open(sec, 'print', { instant: true, quiet: true }); });
   });
 })();
