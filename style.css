@@ -132,7 +132,8 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .la__r img{width:100%;height:100%;object-fit:cover;min-height:280px;}
 
 /* ============ The Vigil — CRT panel + carousel ============ */
-.crt{position:relative;background:#05070c;border-radius:10px;padding:2rem;overflow:hidden;border:1px solid #12324a;
+.crt{position:relative;background:#05070c;border-radius:10px;padding:2rem;overflow:hidden;border:1px solid #1f5f86;
+     box-shadow:0 0 16px rgba(70,160,255,.3),inset 0 0 22px rgba(70,160,255,.14);   /* phosphor glow */
      display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:center;}
 .crt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
             background:repeating-linear-gradient(rgba(0,0,0,0) 0 2px,rgba(0,0,0,.26) 2px 4px);}
@@ -241,7 +242,12 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .paint__palette i{width:16px;height:16px;display:block;border:1px solid #808080;}
 
 /* ============ Games preservation — archive ============ */
-.arc{background:#e9e0c9;border:1px solid #b9ad8a;border-radius:3px;padding:1.9rem;position:relative;
+.arc{background:   /* photo corners, as if mounted in an archive album */
+       linear-gradient(135deg,#4a3c22 0 9px,transparent 9.5px) left top/16px 16px no-repeat,
+       linear-gradient(225deg,#4a3c22 0 9px,transparent 9.5px) right top/16px 16px no-repeat,
+       linear-gradient(315deg,#4a3c22 0 9px,transparent 9.5px) right bottom/16px 16px no-repeat,
+       linear-gradient(45deg,#4a3c22 0 9px,transparent 9.5px) left bottom/16px 16px no-repeat,
+       #efdfb4;border:1.5px solid #8c7a4e;border-radius:3px;padding:1.9rem;position:relative;
      font-family:var(--mono);color:#2e2a20;box-shadow:inset 0 0 60px rgba(120,100,60,.12);
      display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;}
 .arc h2{font-family:var(--serif);font-size:1.9rem;margin-bottom:.8rem;border-bottom:1px dashed #9c8f6b;padding-bottom:.6rem;}
@@ -255,7 +261,8 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .arc__go{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#9e3327;text-decoration:none;border-bottom:1px solid #9e3327;}
 
 /* ============ Editorial work — newsprint ============ */
-.news{background:#f3efe4;border:1px solid #d8d2c2;padding:1.9rem;
+.news{background:#fbf9f3;border:1.5px solid #17140f;padding:1.9rem;
+      box-shadow:inset 0 0 0 3px #fbf9f3,inset 0 0 0 4px #17140f;   /* a double rule, like a boxed story */
       display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
 .news__mast{display:flex;align-items:center;gap:1rem;border-bottom:3px double #17140f;padding-bottom:.5rem;}
 .news__mast .name{font-family:var(--news);font-weight:900;font-size:1.5rem;}
@@ -268,7 +275,8 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .news__go{display:inline-block;margin-top:.6rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#b23b2e;text-decoration:none;border-bottom:1px solid #b23b2e;}
 
 /* ============ Null Sector — neon tactics grid ============ */
-.tac{position:relative;border-radius:14px;overflow:hidden;padding:2rem;color:#eafcff;border:1px solid #35204d;
+.tac{position:relative;border-radius:0;overflow:hidden;padding:2rem;color:#eafcff;
+     border:1.5px solid;border-image:linear-gradient(90deg,#ff2d95,#00e5ff) 1;   /* square, pink to cyan like the title */
      background:radial-gradient(120% 130% at 85% 0%, #1b1140, #08060f 70%);
      display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:center;}
 .tac::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
@@ -291,9 +299,11 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
    the page taped down with masking tape. Deliberately colourless.
    zine.js turns pages (scroll-snap underneath) and drives the zoom. */
 .zine{--rk:#1b1a1f;--stock:#f8f3e6;--newsprint:#e2ddd0;--tape:rgba(226,214,184,.86);
-      filter:drop-shadow(0 14px 22px rgba(23,20,15,.16));}
+      --edge:#8a8375;
+      filter:drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge)) drop-shadow(0 -1px 0 var(--edge))
+             drop-shadow(0 14px 22px rgba(23,20,15,.16));}   /* a pencil line round the torn sheet, then its shadow */
 .zine__sheet{position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .12 0 0 0 0 .1 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--stock);color:var(--rk);
-      clip-path:polygon(0.0% 5px,2.27% 2px,4.55% 6px,6.82% 0px,9.09% 1px,11.36% 8px,13.64% 1px,15.91% 5px,18.18% 0px,20.45% 8px,22.73% 3px,25.0% 0px,27.27% 1px,29.55% 6px,31.82% 6px,34.09% 1px,36.36% 3px,38.64% 1px,40.91% 8px,43.18% 6px,45.45% 0px,47.73% 1px,50.0% 3px,52.27% 0px,54.55% 6px,56.82% 0px,59.09% 3px,61.36% 0px,63.64% 8px,65.91% 2px,68.18% 4px,70.45% 6px,72.73% 2px,75.0% 8px,77.27% 1px,79.55% 4px,81.82% 8px,84.09% 2px,86.36% 1px,88.64% 3px,90.91% 5px,93.18% 1px,95.45% 8px,97.73% 1px,100.0% 0px,100.0% calc(100% - 3px),97.73% calc(100% - 7px),95.45% calc(100% - 8px),93.18% calc(100% - 6px),90.91% calc(100% - 5px),88.64% calc(100% - 7px),86.36% calc(100% - 7px),84.09% calc(100% - 5px),81.82% calc(100% - 4px),79.55% calc(100% - 3px),77.27% calc(100% - 2px),75.0% calc(100% - 3px),72.73% calc(100% - 1px),70.45% calc(100% - 4px),68.18% calc(100% - 8px),65.91% calc(100% - 7px),63.64% calc(100% - 5px),61.36% calc(100% - 7px),59.09% calc(100% - 4px),56.82% calc(100% - 1px),54.55% calc(100% - 1px),52.27% calc(100% - 8px),50.0% calc(100% - 6px),47.73% calc(100% - 2px),45.45% calc(100% - 5px),43.18% calc(100% - 2px),40.91% calc(100% - 7px),38.64% calc(100% - 6px),36.36% calc(100% - 0px),34.09% calc(100% - 1px),31.82% calc(100% - 8px),29.55% calc(100% - 5px),27.27% calc(100% - 5px),25.0% calc(100% - 5px),22.73% calc(100% - 7px),20.45% calc(100% - 7px),18.18% calc(100% - 1px),15.91% calc(100% - 1px),13.64% calc(100% - 4px),11.36% calc(100% - 7px),9.09% calc(100% - 1px),6.82% calc(100% - 0px),4.55% calc(100% - 4px),2.27% calc(100% - 7px),0.0% calc(100% - 4px));
+      clip-path:var(--torn);
       padding:clamp(2rem,4vw,2.8rem) clamp(1.2rem,3.5vw,2.4rem);
       display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;
       box-shadow:inset 0 0 0 1px rgba(27,26,31,.06),inset 0 0 90px rgba(27,26,31,.13);}
@@ -404,7 +414,7 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 /* folded slices sit flat; the big drop shadows and glows come back as a card opens */
 .js-fold [data-world="ph"]:not(.is-open) .sec__world,.js-fold [data-world="la"]:not(.is-open) .sec__world,
 .js-fold [data-world="pod"]:not(.is-open) .sec__world{box-shadow:none;}
-.js-fold [data-world="zine"]:not(.is-open) .sec__world{filter:none;}
+.js-fold [data-world="zine"]:not(.is-open) .sec__world{filter:drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge)) drop-shadow(0 1px 0 var(--edge)) drop-shadow(0 -1px 0 var(--edge));}
 
 /* the header that sits on the slice */
 .sec__open{display:none;}
@@ -415,7 +425,7 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .js-fold .sec.is-open .sec__open{inset:auto;right:clamp(1.1rem,3vw,1.8rem);padding:0;border-radius:50%;
        top:var(--chev-open,calc(var(--slice) / 2 - 1.05rem));}
 .js-fold .sec.is-open .sec__tk{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-.js-fold .sec.is-open .sec__chev{margin:0;background:var(--chev-bg,transparent);}
+.js-fold .sec.is-open .sec__chev{margin:0;}
 .js-fold .sec.is-open .sec__chev svg{transform:rotate(180deg);}
 .js-fold .sec.is-open .sec__open:hover .sec__chev svg{transform:rotate(180deg) translateY(2px);}
 /* keep open cards' titles, and The Vigil's screen, clear of the chevron */
@@ -427,12 +437,13 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .sec__k{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;line-height:1.3;opacity:.88;}
 .js-fold .sec:not(.is-open) .sec__open{animation:fold-in .4s ease both;}
 @keyframes fold-in{from{opacity:0;}}
-/* the chevron: same mark on every slice and on "Open all", in each world's colour */
+/* the chevron: the same white disc on every slice, so it reads over any picture; ink on hover */
 .sec__chev{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;margin-left:auto;
-       border:1.5px solid currentColor;border-radius:50%;opacity:.72;transition:opacity .2s,background-color .2s;}
+       border:1.5px solid #17140f;border-radius:50%;background:#fff;color:#17140f;
+       transition:background-color .2s,color .2s;}
 .sec__chev svg,.fold-all__btn svg{display:block;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;
        stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,.7,.2,1);}
-.js-fold .sec__open:hover .sec__chev,.js-fold .sec__open:focus-visible .sec__chev{opacity:1;}
+.js-fold .sec__open:hover .sec__chev,.js-fold .sec__open:focus-visible .sec__chev{background:#17140f;color:#fff;}
 .js-fold .sec__open:hover .sec__chev svg,.fold-all__btn:hover svg{transform:translateY(2px);}
 
 /* the top-bar copy of Open all / Close all, once the inline one has scrolled away */
@@ -470,6 +481,8 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 /* the blue band stays on top of DeskHog's picture */
 .js-fold [data-world="ik"]:not(.is-open) .sec__open::after{content:"";position:absolute;z-index:-1;top:2px;left:2px;right:2px;height:6px;
        background:#0058a3;border-radius:4px 4px 0 0;pointer-events:none;}
+[data-world="zine"]{--torn:polygon(0.0% 5px,2.27% 2px,4.55% 6px,6.82% 0px,9.09% 1px,11.36% 8px,13.64% 1px,15.91% 5px,18.18% 0px,20.45% 8px,22.73% 3px,25.0% 0px,27.27% 1px,29.55% 6px,31.82% 6px,34.09% 1px,36.36% 3px,38.64% 1px,40.91% 8px,43.18% 6px,45.45% 0px,47.73% 1px,50.0% 3px,52.27% 0px,54.55% 6px,56.82% 0px,59.09% 3px,61.36% 0px,63.64% 8px,65.91% 2px,68.18% 4px,70.45% 6px,72.73% 2px,75.0% 8px,77.27% 1px,79.55% 4px,81.82% 8px,84.09% 2px,86.36% 1px,88.64% 3px,90.91% 5px,93.18% 1px,95.45% 8px,97.73% 1px,100.0% 0px,100.0% calc(100% - 3px),97.73% calc(100% - 7px),95.45% calc(100% - 8px),93.18% calc(100% - 6px),90.91% calc(100% - 5px),88.64% calc(100% - 7px),86.36% calc(100% - 7px),84.09% calc(100% - 5px),81.82% calc(100% - 4px),79.55% calc(100% - 3px),77.27% calc(100% - 2px),75.0% calc(100% - 3px),72.73% calc(100% - 1px),70.45% calc(100% - 4px),68.18% calc(100% - 8px),65.91% calc(100% - 7px),63.64% calc(100% - 5px),61.36% calc(100% - 7px),59.09% calc(100% - 4px),56.82% calc(100% - 1px),54.55% calc(100% - 1px),52.27% calc(100% - 8px),50.0% calc(100% - 6px),47.73% calc(100% - 2px),45.45% calc(100% - 5px),43.18% calc(100% - 2px),40.91% calc(100% - 7px),38.64% calc(100% - 6px),36.36% calc(100% - 0px),34.09% calc(100% - 1px),31.82% calc(100% - 8px),29.55% calc(100% - 5px),27.27% calc(100% - 5px),25.0% calc(100% - 5px),22.73% calc(100% - 7px),20.45% calc(100% - 7px),18.18% calc(100% - 1px),15.91% calc(100% - 1px),13.64% calc(100% - 4px),11.36% calc(100% - 7px),9.09% calc(100% - 1px),6.82% calc(100% - 0px),4.55% calc(100% - 4px),2.27% calc(100% - 7px),0.0% calc(100% - 4px));}   /* the sheet's torn top and bottom */
+.js-fold [data-world="zine"]:not(.is-open) .sec__open{clip-path:var(--torn);}   /* keeps the faded wave inside the tear */
 [data-world="zine"]{--slice-img:url('images/slices/everybody.png');--slice-pos:center 62%;--slice-o:.4;--slice-in:0px;}   /* ink only, so the paper shows through */
 [data-world="crt"]{--slice-img:url('images/slices/vigil.png');--slice-pos:right top 10%;--slice-size:auto 160%;--slice-render:pixelated;--slice-o:.6;
        --slice-mask:linear-gradient(90deg,transparent,#000 30%);}   /* the camp screen: Brell's portrait, her name, the fire */
@@ -484,7 +497,7 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 [data-world="la"]{--slice-img:url('images/slices/laundrapp.jpg');--slice-pos:center 40%;--slice-o:.45;}
 [data-world="pol"]{--slice-img:url('images/slices/pollen.jpg');--slice-pos:center 20%;--slice-o:.55;}
 [data-world="pod"]{--slice-img:url('images/slices/hyperbole.jpg');--slice-pos:center;--slice-o:.4;}
-[data-world="news"]{--slice-img:url('images/slices/editorial.jpg');--slice-pos:center 20%;--slice-o:.32;--slice-filter:grayscale(1) contrast(1.15);}
+[data-world="news"]{--slice-in:5px;--slice-img:url('images/slices/editorial.jpg');--slice-pos:center 20%;--slice-o:.32;--slice-filter:grayscale(1) contrast(1.15);}
 
 /* ---- each world's slice ---- */
 /* Every slice is the same height with the same size title and description;
@@ -492,12 +505,6 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
    and come back as the card opens. Only the type and colours change. */
 /* where the chevron sits on open cards whose chrome comes back at the top */
 [data-world="ph"]{--chev-open:3.4rem;} [data-world="ik"]{--chev-open:4.4rem;} [data-world="paint"]{--chev-open:4.3rem;}
-/* what sits behind the chevron once a card is open, so it reads over the content */
-[data-world="ph"]{--chev-bg:#ecede6;} [data-world="ik"]{--chev-bg:#fff;} [data-world="zine"]{--chev-bg:#f8f3e6;}
-[data-world="crt"]{--chev-bg:#05070c;} [data-world="tac"]{--chev-bg:#1b1140;} [data-world="cy"]{--chev-bg:#07080a;}
-[data-world="arc"]{--chev-bg:#e9e0c9;} [data-world="paint"]{--chev-bg:#fff;} [data-world="quiz"]{--chev-bg:#ffcf3f;}
-[data-world="la"]{--chev-bg:#0a6299;} [data-world="pol"]{--chev-bg:#0b1d13;} [data-world="pod"]{--chev-bg:#1b1726;}
-[data-world="news"]{--chev-bg:#f3efe4;}
 /* PostHog: the app's pale grey, no browser bar while folded */
 [data-world="ph"] .sec__open{color:#17140f;}
 [data-world="ph"] .sec__t{font-family:var(--serif);font-weight:600;}
