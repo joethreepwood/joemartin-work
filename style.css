@@ -443,7 +443,9 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
        transition:background-color .2s,color .2s;}
 .sec__chev svg,.fold-all__btn svg{display:block;width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;
        stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,.7,.2,1);}
-.js-fold .sec__open:hover .sec__chev,.js-fold .sec__open:focus-visible .sec__chev{background:#17140f;color:#fff;}
+.js-fold .sec__open:hover .sec__chev,.js-fold .sec__open:focus-visible .sec__chev,
+.js-fold .sec.is-head .sec__chev{background:#17140f;color:#fff;}
+.js-fold .sec.is-open.is-head .sec__world{cursor:pointer;}   /* the open card's top strip closes it too */
 .js-fold .sec__open:hover .sec__chev svg,.fold-all__btn:hover svg{transform:translateY(2px);}
 
 /* the top-bar copy of Open all / Close all, once the inline one has scrolled away */
@@ -484,13 +486,15 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 [data-world="zine"]{--torn:polygon(0.0% 5px,2.27% 2px,4.55% 6px,6.82% 0px,9.09% 1px,11.36% 8px,13.64% 1px,15.91% 5px,18.18% 0px,20.45% 8px,22.73% 3px,25.0% 0px,27.27% 1px,29.55% 6px,31.82% 6px,34.09% 1px,36.36% 3px,38.64% 1px,40.91% 8px,43.18% 6px,45.45% 0px,47.73% 1px,50.0% 3px,52.27% 0px,54.55% 6px,56.82% 0px,59.09% 3px,61.36% 0px,63.64% 8px,65.91% 2px,68.18% 4px,70.45% 6px,72.73% 2px,75.0% 8px,77.27% 1px,79.55% 4px,81.82% 8px,84.09% 2px,86.36% 1px,88.64% 3px,90.91% 5px,93.18% 1px,95.45% 8px,97.73% 1px,100.0% 0px,100.0% calc(100% - 3px),97.73% calc(100% - 7px),95.45% calc(100% - 8px),93.18% calc(100% - 6px),90.91% calc(100% - 5px),88.64% calc(100% - 7px),86.36% calc(100% - 7px),84.09% calc(100% - 5px),81.82% calc(100% - 4px),79.55% calc(100% - 3px),77.27% calc(100% - 2px),75.0% calc(100% - 3px),72.73% calc(100% - 1px),70.45% calc(100% - 4px),68.18% calc(100% - 8px),65.91% calc(100% - 7px),63.64% calc(100% - 5px),61.36% calc(100% - 7px),59.09% calc(100% - 4px),56.82% calc(100% - 1px),54.55% calc(100% - 1px),52.27% calc(100% - 8px),50.0% calc(100% - 6px),47.73% calc(100% - 2px),45.45% calc(100% - 5px),43.18% calc(100% - 2px),40.91% calc(100% - 7px),38.64% calc(100% - 6px),36.36% calc(100% - 0px),34.09% calc(100% - 1px),31.82% calc(100% - 8px),29.55% calc(100% - 5px),27.27% calc(100% - 5px),25.0% calc(100% - 5px),22.73% calc(100% - 7px),20.45% calc(100% - 7px),18.18% calc(100% - 1px),15.91% calc(100% - 1px),13.64% calc(100% - 4px),11.36% calc(100% - 7px),9.09% calc(100% - 1px),6.82% calc(100% - 0px),4.55% calc(100% - 4px),2.27% calc(100% - 7px),0.0% calc(100% - 4px));}   /* the sheet's torn top and bottom */
 .js-fold [data-world="zine"]:not(.is-open) .sec__open{clip-path:var(--torn);}   /* keeps the faded wave inside the tear */
 [data-world="zine"]{--slice-img:url('images/slices/everybody.png');--slice-pos:center 62%;--slice-o:.4;--slice-in:0px;}   /* ink only, so the paper shows through */
-[data-world="crt"]{--slice-img:url('images/slices/vigil.png');--slice-pos:right top 10%;--slice-size:auto 160%;--slice-render:pixelated;--slice-o:.6;
-       --slice-mask:linear-gradient(90deg,transparent,#000 30%);}   /* the camp screen: Brell's portrait, her name, the fire */
+[data-world="crt"]{--slice-img:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.32) 2px 4px),url('images/slices/vigil-road.png');
+       --slice-pos:right 3.4rem top 30%;--slice-size:auto 150%;--slice-render:pixelated;--slice-o:.7;
+       --slice-mask:linear-gradient(90deg,transparent,#000 45%);}   /* the road: a boarded door, the forest, Brell; scanlines over the top like the screen */
 [data-world="cy"]{--slice-img:url('images/slices/fractured-skyline.jpg');--slice-pos:right top 32%;--slice-size:auto 150%;--slice-o:.85;
        --slice-filter:grayscale(1) contrast(1.25) sepia(.35) hue-rotate(175deg) saturate(1.6);}   /* the lead's face, in the card's steel-blue */
 .js-fold [data-world="cy"]:not(.is-open) .cy::before{opacity:0;}
 .js-fold [data-world="cy"]:not(.is-open) .sec__open{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);}
-[data-world="tac"]{--slice-img:url('images/slices/null-sector.jpg');--slice-pos:center 45%;--slice-o:.5;}
+[data-world="tac"]{--slice-img:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.2) 2px 4px),url('images/slices/null-sector-board.jpg');
+       --slice-pos:right 3.2rem top 30%;--slice-size:auto 135%;--slice-o:.8;}   /* drones closing in, and the threat read-out; scanlines like the card */
 [data-world="arc"]{--slice-img:url('images/slices/preservation.jpg');--slice-pos:center 20%;--slice-o:.32;--slice-filter:sepia(.5) contrast(1.1);}
 [data-world="paint"]{--slice-img:url('images/slices/crywankface.jpg');--slice-pos:center 30%;--slice-o:.28;}
 [data-world="quiz"]{--slice-img:url('images/slices/split-decision.jpg');--slice-pos:center;--slice-o:.3;--slice-filter:grayscale(1) contrast(1.2);}
@@ -568,8 +572,8 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
   .js-fold .sec:not(.is-open) .sec__open,.fold-past .topbar__fold{animation:none;}
 }
 @media(max-width:600px){                                  /* keep the faces in the narrower corner */
-  [data-world="crt"]{--slice-pos:-160px 10%;}
   [data-world="cy"]{--slice-pos:-225px 32%;}
+  [data-world="tac"]{--slice-pos:-40px 30%;}
 }
 @media print{
   .js-fold .sec:not(.is-open) .sec__world{max-height:none;}

@@ -5,7 +5,8 @@
 
    - Clicking a slice opens it, and puts its #id in the address bar so the
      link can be shared. The chevron stays in the open card's top right,
-     flipped, and closes it again.
+     flipped, and closes it again, as does a click anywhere in the open
+     card's top strip (the height the slice was) that isn't on a control.
    - The button above the first slice opens the lot; once everything is
      open it reads "Close all". When that button scrolls out of view, a
      copy of it appears in the sticky top bar.
@@ -51,6 +52,10 @@
   function isOpen(sec) { return sec.classList.contains('is-open'); }
   function allOpen() { return sections.every(isOpen); }
   function barHeight() { return topbar ? topbar.getBoundingClientRect().height : 0; }
+  function sliceHeight(sec) {                            // --slice is in rem
+    var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    return (parseFloat(getComputedStyle(sec).getPropertyValue('--slice')) || 5.4) * rem;
+  }
 
   // the address bar follows what was last opened by hand
   function setHash(id) {
@@ -148,6 +153,15 @@
     chev.appendChild(chevron());
     btn.appendChild(tk);
     btn.appendChild(chev);
+    function shut() {
+      var top = sec.getBoundingClientRect().top + window.pageYOffset;
+      close(sec);
+      sec.classList.remove('is-head');
+      track('section_closed', { project: sec.id });
+      if (top < window.pageYOffset + barHeight()) {       // its top is off screen: follow it up
+        window.scrollTo({ top: Math.max(0, top - barHeight() - 24), behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
     // the same button closes it again: once open it shrinks to just the chevron, flipped
     btn.addEventListener('click', function () {
       if (!isOpen(sec)) {
@@ -155,14 +169,27 @@
         setHash(sec.id);
         return;
       }
-      var top = sec.getBoundingClientRect().top + window.pageYOffset;
-      close(sec);
-      track('section_closed', { project: sec.id });
-      if (top < window.pageYOffset + barHeight()) {       // its top is off screen: follow it up
-        window.scrollTo({ top: Math.max(0, top - barHeight() - 24), behavior: reduced ? 'auto' : 'smooth' });
-      }
+      shut();
     });
     sec.insertBefore(btn, sec.firstChild);
+
+    // ...and so does a click anywhere in the open card's top strip, the same
+    // height the slice was (or down to the chevron, if that sits lower),
+    // unless it lands on a link or control there
+    var CONTROLS = 'a,button,input,select,textarea,label,iframe,video,audio,summary,[tabindex]';
+    function inHead(e) {
+      if (!isOpen(sec) || sec.classList.contains('is-opening')) return false;
+      var top = world.getBoundingClientRect().top;
+      var band = Math.max(sliceHeight(sec), btn.getBoundingClientRect().bottom - top + 8);
+      return e.clientY - top <= band && !e.target.closest(CONTROLS);
+    }
+    world.addEventListener('click', function (e) {
+      var sel = window.getSelection && window.getSelection();
+      if (sel && !sel.isCollapsed) return;                // they were selecting text
+      if (inHead(e)) shut();
+    });
+    world.addEventListener('mousemove', function (e) { sec.classList.toggle('is-head', inHead(e)); });
+    world.addEventListener('mouseleave', function () { sec.classList.remove('is-head'); });
 
   });
 
