@@ -138,6 +138,7 @@
     btn.type = 'button';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', world.id);
+    btn.style.setProperty('--r', getComputedStyle(world).borderRadius);   // the faded picture follows the card's corners
 
     var t = el('span', 'sec__t', sec.dataset.title);
     var tk = el('span', 'sec__tk');                      // title + description stack; the chevron stays right
