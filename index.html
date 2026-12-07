@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=VT323&family=Barlow+Condensed:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261207k">
+  <link rel="stylesheet" href="style.css?v=20261207l">
   <!-- Folded sections: set before first paint so nothing flashes open.
        If fold.js never arrives, give up after 4s and show everything open. -->
   <script>document.documentElement.classList.add('js-fold');setTimeout(function(){if(!window.__fold)document.documentElement.classList.remove('js-fold')},4000);</script>
@@ -403,34 +403,9 @@
       </div>
     </section>
 
-    <!-- ============ 11 Pollen — neon on foliage ============ -->
-    <section class="sec" id="pollen" data-title="Pollen" data-kind="An old employer x2" data-world="pol">
-      <div class="label"><span>11</span></div>
-      <div class="pol">
-        <div class="pol__in">
-          <h2>Pollen</h2>
-          <p>
-            I joined Pollen as the second marketing hire, back when it was called
-            Verve and just did B2B marketing for music festivals. By the time I left
-            it had rebranded twice and had raised over $630m in funding.
-          </p>
-          <p>
-            At Pollen I worked mostly on the B2B and brand side of the business, so
-            when we acquired teams such as Campus Vacations and JusCollege I led the
-            merging of the brands and marketing teams. Admittedly, things didn&rsquo;t
-            end well for Pollen, but I only found out about that years after I left.
-          </p>
-          <a class="pol__go" href="https://www.bbc.co.uk/iplayer/episode/m001n327/crashed-800m-festival-fail" target="_blank" rel="noopener">Watch the BBC documentary →</a>
-        </div>
-        <div class="pol__media">
-          <img src="images/pollen-festival.png" alt="A Pollen festival crowd in front of a ‘pollen presents Justin Bieber &amp; Friends’ stage" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 12 Unlimited Hyperbole — podcast player ============ -->
+    <!-- ============ 11 Unlimited Hyperbole — podcast player ============ -->
     <section class="sec" id="hyperbole" data-title="Unlimited Hyperbole" data-kind="A pretentious podcast" data-world="pod">
-      <div class="label"><span>12</span></div>
+      <div class="label"><span>11</span></div>
       <div class="pod">
         <div class="pod__player">
           <div class="pod__art"><img src="images/unlimited-hyperbole.jpg" alt="Unlimited Hyperbole" loading="lazy"></div>
@@ -461,6 +436,31 @@
             year, but most episodes have since been lost to the aether.
           </p>
           <a class="pod__go" href="https://podcasts.apple.com/gb/podcast/unlimited-hyperbole/id530142743" target="_blank" rel="noopener">Listen to the show →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 Pollen — neon on foliage ============ -->
+    <section class="sec" id="pollen" data-title="Pollen" data-kind="An old employer x2" data-world="pol">
+      <div class="label"><span>12</span></div>
+      <div class="pol">
+        <div class="pol__in">
+          <h2>Pollen</h2>
+          <p>
+            I joined Pollen as the second marketing hire, back when it was called
+            Verve and just did B2B marketing for music festivals. By the time I left
+            it had rebranded twice and had raised over $630m in funding.
+          </p>
+          <p>
+            At Pollen I worked mostly on the B2B and brand side of the business, so
+            when we acquired teams such as Campus Vacations and JusCollege I led the
+            merging of the brands and marketing teams. Admittedly, things didn&rsquo;t
+            end well for Pollen, but I only found out about that years after I left.
+          </p>
+          <a class="pol__go" href="https://www.bbc.co.uk/iplayer/episode/m001n327/crashed-800m-festival-fail" target="_blank" rel="noopener">Watch the BBC documentary →</a>
+        </div>
+        <div class="pol__media">
+          <img src="images/pollen-festival.png" alt="A Pollen festival crowd in front of a ‘pollen presents Justin Bieber &amp; Friends’ stage" loading="lazy">
         </div>
       </div>
     </section>
@@ -498,6 +498,17 @@
 
 
   </main>
+  <!-- PostHog, DeskHog and Everybody always lead and Pollen and Editorial
+       always close; everything between them is dealt in a new order on
+       each visit. Runs here, before the page paints that far down. -->
+  <script>(function(){
+    var ids=['vigil','null-sector','fractured-skyline','preservation','crywankface','split-decision','laundrapp','hyperbole'];
+    var pick=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
+    var end=document.getElementById('pollen');
+    if(!end||pick.length<2)return;
+    for(var i=pick.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pick[i];pick[i]=pick[j];pick[j]=t;}
+    pick.forEach(function(sec){end.parentNode.insertBefore(sec,end);});
+  })();</script>
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
@@ -512,7 +523,7 @@
 
   <script src="carousel.js?v=20260729g" defer></script>
   <script src="zine.js?v=20261130b" defer></script>
-  <script src="fold.js?v=20261207k" defer></script>
+  <script src="fold.js?v=20261207l" defer></script>
   <script src="analytics.js?v=20261130a" defer></script>
 </body>
 </html>
