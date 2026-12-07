@@ -15,6 +15,8 @@
   --mono:"IBM Plex Mono",ui-monospace,monospace;
   --news:"Playfair Display",Georgia,serif;
   --pixel:"VT323",ui-monospace,monospace;
+  --corp:"Barlow Condensed","Arial Narrow",sans-serif;
+  --hand:"Permanent Marker","Marker Felt","Comic Sans MS",cursive;
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -183,16 +185,38 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .tcard__opts .opt.b{background:#17140f;color:#ffcf3f;}
 .tcard__opts .vs{font-family:var(--serif);font-style:italic;text-align:center;font-size:.85rem;color:#7a6a1e;}
 
-/* ============ Fractured Skyline — cyberpunk ============ */
-.cy{position:relative;border-radius:14px;overflow:hidden;padding:2rem;color:#eafcff;border:1px solid #35204d;
-    background:linear-gradient(rgba(6,4,20,.86),rgba(10,4,26,.92)),url('images/fractured-skyline.jpg') center/cover;
+/* ============ Fractured Skyline — megacorp terminal ============ */
+/* Corporate cyberpunk: black glass, cold steel, one hot signal red. A
+   chamfered corner, a red rail down the left, a faint steel grid and
+   scanlines, and the skyline photo pushed down to a cold blue duotone.
+   Deliberately unlike Null Sector's neon pink/cyan pixels next door. */
+.cy{--red:#ff2b45;--steel:#9aa7b4;position:relative;isolation:isolate;overflow:hidden;padding:2rem 2rem 2rem 2.3rem;
+    color:#edf2f6;background:#07080a;border-left:3px solid var(--red);
+    clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);
     display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:center;}
-.cy__text h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.6rem;
-             background:linear-gradient(90deg,#ff2d95,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.cy__text p{color:#cfc7e6;font-size:.9rem;margin:0 0 .8rem;max-width:46ch;}
-.cy__text p a{color:#00e5ff;}
-.cy__go{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#0a0416;background:#ff2d95;padding:.55rem 1.1rem;text-decoration:none;font-weight:600;width:max-content;}
-.cy__frame{aspect-ratio:16/9;border:1px solid #ff2d95;box-shadow:0 0 24px rgba(255,45,149,.4);border-radius:6px;overflow:hidden;}
+.cy::before{content:"";position:absolute;inset:0;z-index:-2;background:url('images/fractured-skyline.jpg') center/cover;
+    filter:grayscale(1) brightness(.42) contrast(1.25) sepia(.35) hue-rotate(175deg) saturate(1.6);}
+.cy::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),
+               repeating-linear-gradient(90deg,rgba(154,167,180,.06) 0 1px,transparent 1px 32px),
+               linear-gradient(90deg,rgba(7,8,10,.96) 0%,rgba(7,8,10,.88) 50%,rgba(7,8,10,.45) 100%);}
+.cy__text h2{margin-bottom:1rem;font-family:var(--corp);font-weight:700;font-size:clamp(2.1rem,4.6vw,3rem);line-height:.95;
+             letter-spacing:.06em;text-transform:uppercase;color:#edf2f6;text-shadow:2px 0 0 var(--red),-2px 0 0 rgba(130,160,190,.45);}
+.cy__text h2::after{content:"";display:block;width:3.2rem;height:3px;margin-top:.8rem;background:var(--red);
+             box-shadow:3.6rem 0 0 rgba(154,167,180,.4);}
+.cy__text p{color:var(--steel);font-size:.9rem;margin:0 0 .8rem;max-width:46ch;}
+.cy__text p a{color:#ff5a6e;text-decoration-color:rgba(255,90,110,.5);text-underline-offset:3px;}
+.cy__go{display:block;width:max-content;margin-top:1.1rem;padding:.5rem 1.6rem .45rem 1.1rem;text-decoration:none;
+        font-family:var(--corp);font-weight:700;font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;
+        color:#07080a;background:var(--red);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+        transition:background .15s,color .15s;}
+.cy__go:hover{background:#edf2f6;}
+.cy__frame{aspect-ratio:16/9;position:relative;background:#000;outline:1px solid rgba(154,167,180,.25);}
+.cy__frame::after{content:"";position:absolute;inset:-7px;pointer-events:none;--b:var(--red);
+        background:linear-gradient(var(--b),var(--b)) top left/18px 2px no-repeat,linear-gradient(var(--b),var(--b)) top left/2px 18px no-repeat,
+                   linear-gradient(var(--b),var(--b)) top right/18px 2px no-repeat,linear-gradient(var(--b),var(--b)) top right/2px 18px no-repeat,
+                   linear-gradient(var(--b),var(--b)) bottom left/18px 2px no-repeat,linear-gradient(var(--b),var(--b)) bottom left/2px 18px no-repeat,
+                   linear-gradient(var(--b),var(--b)) bottom right/18px 2px no-repeat,linear-gradient(var(--b),var(--b)) bottom right/2px 18px no-repeat;}
 
 /* ============ Crywankface — itch.io ============ */
 /* Crywankface — MS Paint window */
@@ -278,17 +302,8 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .zine__text,.zine__reader{position:relative;z-index:1;}
 
 /* ransom-note title: every letter cut from a different page */
-.zine__title{display:flex;flex-wrap:nowrap;gap:.08em;margin:0 0 1.4rem;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1;}
-.zine__title span{display:inline-block;padding:.08em .14em .04em;box-shadow:2px 3px 0 rgba(27,26,31,.28);}
-.zine__title span:nth-child(1){font-family:var(--news);font-weight:900;background:var(--rk);color:var(--stock);transform:rotate(-4deg);}
-.zine__title span:nth-child(2){font-family:var(--sans);font-weight:800;background:#fff;color:var(--rk);transform:rotate(3deg) translateY(.06em);}
-.zine__title span:nth-child(3){font-family:var(--pixel);font-size:1.15em;background:var(--newsprint);color:var(--rk);transform:rotate(-2deg);}
-.zine__title span:nth-child(4){font-family:var(--serif);font-style:italic;background:var(--rk);color:#fff;transform:rotate(5deg) translateY(-.05em);}
-.zine__title span:nth-child(5){font-family:var(--mono);font-weight:600;background:#fff;color:var(--rk);border:1.5px solid var(--rk);transform:rotate(-3deg) translateY(.08em);}
-.zine__title span:nth-child(6){font-family:var(--news);font-style:italic;font-weight:700;background:var(--newsprint);color:var(--rk);transform:rotate(2deg);}
-.zine__title span:nth-child(7){font-family:var(--sans);font-weight:800;background:var(--rk);color:var(--stock);border-radius:50%;padding:.08em .2em .04em;transform:rotate(-6deg);}
-.zine__title span:nth-child(8){font-family:var(--serif);font-weight:600;background:#fff;color:var(--rk);transform:rotate(4deg) translateY(.05em);}
-.zine__title span:nth-child(9){font-family:var(--mono);font-weight:500;background:var(--newsprint);color:var(--rk);transform:rotate(-2deg) translateY(-.04em);}
+.zine__title{margin:0 0 1.2rem;font-family:var(--hand);font-weight:400;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;
+       color:var(--rk);transform:rotate(-2deg);transform-origin:left center;}   /* written on in marker */
 
 .zine__text p{font-family:var(--mono);font-size:.84rem;line-height:1.7;color:#2b2930;margin:0 0 1rem;max-width:52ch;
       background:#fffdf8;padding:.75rem .95rem;box-shadow:1px 2px 0 rgba(27,26,31,.14),0 6px 14px rgba(27,26,31,.07);}
@@ -369,13 +384,17 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 /* ============ Folded sections (fold.js) ============ */
 /* Under html.js-fold each section starts as a slice of its own world:
    the card's background and chrome show, its content is hidden, and a
-   title, one-word summary and chevron sit on top in that world's type.
-   A click opens one; "Open all" above the first opens the lot. Without JS
-   nothing here applies. */
-.js-fold .sec{position:relative;margin:.9rem 0;transition:margin .5s ease;}
+   title, short description and chevron sit on top in that world's type.
+   A click opens one; "Open all" above the first opens the lot and then
+   becomes "Close all" (with a copy in the top bar once you scroll past
+   it). Slices are as wide as the open cards. Once a card is open its
+   chevron stays put, flipped, and closes it again. Without JS nothing
+   here applies. */
+.js-fold .sec{--slice:5.4rem;position:relative;margin:.75rem 0;transition:margin .5s ease;}
+.js-fold .sec.is-instant{transition:none;}
 .js-fold .sec.is-open{margin:2.4rem 0;}
 .js-fold .sec .label{display:none;}
-.js-fold .sec__world{--slice:7.5rem;transition:max-height .65s cubic-bezier(.3,.7,.2,1),transform .2s,box-shadow .2s;}
+.js-fold .sec__world{transition:max-height .65s cubic-bezier(.3,.7,.2,1),transform .2s,box-shadow .2s;}
 .js-fold .sec:not(.is-open) .sec__world{max-height:var(--slice);overflow:hidden;}
 .js-fold .sec.is-instant .sec__world{transition:none;}
 .js-fold .sec.is-opening .sec__world{overflow:hidden;}
@@ -388,12 +407,24 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 /* the header that sits on the slice */
 .sec__open{display:none;}
 .js-fold .sec__open{position:absolute;inset:0;z-index:6;display:flex;align-items:center;gap:1rem;
-       padding:var(--cut,0px) clamp(1.1rem,3vw,1.8rem) 0;margin:0;border:0;background:none;text-align:left;cursor:pointer;
+       padding:0 clamp(1.1rem,3vw,1.8rem);margin:0;border:0;background:none;text-align:left;cursor:pointer;
        font:inherit;color:inherit;}
-.js-fold .sec.is-open .sec__open{display:none;}
-.sec__tk{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem 1rem;min-width:0;}
-.sec__t{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.05;}
-.sec__k{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;}
+/* open: the header shrinks to just its chevron, flipped, in the same spot */
+.js-fold .sec.is-open .sec__open{inset:auto;right:clamp(1.1rem,3vw,1.8rem);padding:0;border-radius:50%;
+       top:var(--chev-open,calc(var(--slice) / 2 - 1.05rem));}
+.js-fold .sec.is-open .sec__tk{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.js-fold .sec.is-open .sec__chev{margin:0;background:var(--chev-bg,transparent);}
+.js-fold .sec.is-open .sec__chev svg{transform:rotate(180deg);}
+.js-fold .sec.is-open .sec__open:hover .sec__chev svg{transform:rotate(180deg) translateY(2px);}
+/* keep open cards' titles, and The Vigil's screen, clear of the chevron */
+.js-fold .sec.is-open .sec__world h2{padding-right:2.8rem;}
+.js-fold [data-world="crt"].is-open .crt__view{margin-top:2.4rem;}
+.sec__tk{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;min-width:0;}
+.js-fold .sec{--t-size:clamp(1.4rem,3.2vw,1.8rem);}
+.sec__t{font-size:var(--t-size);line-height:1.05;}
+.sec__k{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;line-height:1.3;opacity:.88;}
+.js-fold .sec:not(.is-open) .sec__open{animation:fold-in .4s ease both;}
+@keyframes fold-in{from{opacity:0;}}
 /* the chevron: same mark on every slice and on "Open all", in each world's colour */
 .sec__chev{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;margin-left:auto;
        border:1.5px solid currentColor;border-radius:50%;opacity:.72;transition:opacity .2s,background-color .2s;}
@@ -402,10 +433,21 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .js-fold .sec__open:hover .sec__chev,.js-fold .sec__open:focus-visible .sec__chev{opacity:1;}
 .js-fold .sec__open:hover .sec__chev svg,.fold-all__btn:hover svg{transform:translateY(2px);}
 
+/* the top-bar copy of Open all / Close all, once the inline one has scrolled away */
+.topbar__fold{display:none;}
+.fold-past .topbar__fold{display:inline-flex;align-items:center;gap:.4rem;margin:0;padding:0;border:0;background:none;
+       cursor:pointer;color:inherit;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+       animation:fold-in .3s ease both;transition:color .15s;}
+.topbar__fold svg{width:.8rem;height:.8rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.topbar__fold.is-all-open svg{transform:rotate(180deg);}
+.topbar__fold:hover{color:#b23b2e;}
+@media(max-width:520px){ .fold-past .topbar__link{display:none;} }
+
 /* "Open all": a small mono button above the first slice, flush right over the chevrons */
 .fold-all{display:none;}
-.js-fold .fold-all{display:flex;justify-content:flex-end;margin:1.4rem 0 -.1rem;transition:opacity .35s,visibility .35s;}
-.js-fold .fold-all.is-done{opacity:0;visibility:hidden;}
+.js-fold .fold-all{display:flex;justify-content:flex-end;margin:1.4rem 0 -.1rem;}
+.fold-all__btn.is-all-open svg{transform:rotate(180deg);}
+.fold-all__btn.is-all-open:hover svg{transform:rotate(180deg) translateY(2px);}
 .fold-all__btn{display:inline-flex;align-items:center;gap:.55rem;margin:0;padding:.5rem .7rem .5rem .9rem;cursor:pointer;
        font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
        color:var(--ink);background:transparent;border:1px solid var(--ink);transition:background .15s,color .15s;}
@@ -414,45 +456,51 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .js-fold .sec__open:focus-visible{outline-offset:-4px;}
 
 /* ---- each world's slice ---- */
-/* PostHog: the browser bar stays */
-[data-world="ph"]{--cut:2.3rem;}
-.js-fold [data-world="ph"]:not(.is-open) .ph__bar,.js-fold [data-world="ph"]:not(.is-open) .ph__bar *{visibility:visible;opacity:1;}
+/* Every slice is the same height with the same size title and description;
+   chrome strips (browser bar, IKEA band, Paint title bar) go while folded
+   and come back as the card opens. Only the type and colours change. */
+/* where the chevron sits on open cards whose chrome comes back at the top */
+[data-world="ph"]{--chev-open:3.4rem;} [data-world="ik"]{--chev-open:4.4rem;} [data-world="paint"]{--chev-open:4.3rem;}
+/* what sits behind the chevron once a card is open, so it reads over the content */
+[data-world="ph"]{--chev-bg:#ecede6;} [data-world="ik"]{--chev-bg:#fff;} [data-world="zine"]{--chev-bg:#f8f3e6;}
+[data-world="crt"]{--chev-bg:#05070c;} [data-world="tac"]{--chev-bg:#1b1140;} [data-world="cy"]{--chev-bg:#07080a;}
+[data-world="arc"]{--chev-bg:#e9e0c9;} [data-world="paint"]{--chev-bg:#fff;} [data-world="quiz"]{--chev-bg:#ffcf3f;}
+[data-world="la"]{--chev-bg:#0a6299;} [data-world="pol"]{--chev-bg:#0b1d13;} [data-world="pod"]{--chev-bg:#1b1726;}
+[data-world="news"]{--chev-bg:#f3efe4;}
+/* PostHog: the app's pale grey, no browser bar while folded */
 [data-world="ph"] .sec__open{color:#17140f;}
 [data-world="ph"] .sec__t{font-family:var(--serif);font-weight:600;}
 [data-world="ph"] .sec__k{color:#cf4200;}
-/* DeskHog: the IKEA strip stays, its words go */
-[data-world="ik"]{--cut:3rem;}
-.js-fold [data-world="ik"]:not(.is-open) .ik__top{visibility:visible;opacity:1;}
+/* DeskHog: white manual page with a thin IKEA-blue edge */
+.js-fold [data-world="ik"]:not(.is-open) .ik{box-shadow:inset 0 6px 0 #0058a3;}
 [data-world="ik"] .sec__open{color:#111;}
 [data-world="ik"] .sec__t{font-weight:800;text-transform:uppercase;}
 [data-world="ik"] .sec__k{color:#0058a3;font-weight:600;}
-/* Everybody: torn sheet, ransom letters */
+/* Everybody: torn sheet, written on in marker */
 .js-fold [data-world="zine"]:not(.is-open) .zine__sheet{visibility:visible;opacity:1;}
-[data-world="zine"] .sec__open{--rk:#1b1a1f;--stock:#f8f3e6;--newsprint:#e2ddd0;color:#1b1a1f;padding-top:.3rem;}
-[data-world="zine"] .sec__t{margin:0;font-size:clamp(1.3rem,3vw,1.8rem);}
+[data-world="zine"] .sec__open{color:#1b1a1f;padding-top:.3rem;}
+[data-world="zine"] .sec__t{font-family:var(--hand);font-size:calc(var(--t-size) * .95);transform:rotate(-2deg);transform-origin:left center;}
 [data-world="zine"] .sec__k{color:#5a5560;}
-/* The Vigil: CRT */
+/* The Vigil: CRT (pixel type runs small, so it's scaled to match the others) */
 [data-world="crt"] .sec__open{color:#8ecaff;}
-[data-world="crt"] .sec__t{font-family:var(--pixel);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:.02em;}
+[data-world="crt"] .sec__t{font-family:var(--pixel);font-size:calc(var(--t-size) * 1.3);line-height:.8;letter-spacing:.02em;}
 [data-world="crt"] .sec__k{color:#8affc0;}
 /* Null Sector: neon tactics */
 [data-world="tac"] .sec__open{color:#cfc7e6;}
-[data-world="tac"] .sec__t{font-family:var(--pixel);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:.03em;
+[data-world="tac"] .sec__t{font-family:var(--pixel);font-size:calc(var(--t-size) * 1.3);line-height:.8;letter-spacing:.03em;
        background:linear-gradient(90deg,#ff2d95,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
-/* Fractured Skyline: cyberpunk city */
-[data-world="cy"] .sec__open{color:#cfc7e6;}
-[data-world="cy"] .sec__t{font-weight:800;background:linear-gradient(90deg,#ff2d95,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
-[data-world="cy"] .sec__k{color:#00e5ff;}
+/* Fractured Skyline: black glass, steel, signal red */
+[data-world="cy"] .sec__open{color:#edf2f6;padding-left:calc(clamp(1.1rem,3vw,1.8rem) + 3px);}
+[data-world="cy"] .sec__t{font-family:var(--corp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+       text-shadow:2px 0 0 #ff2b45,-2px 0 0 rgba(130,160,190,.45);}
+[data-world="cy"] .sec__k{color:#9aa7b4;}
 /* Games preservation: archive */
 [data-world="arc"] .sec__open{color:#2e2a20;}
 [data-world="arc"] .sec__t{font-family:var(--serif);font-weight:600;}
 [data-world="arc"] .sec__k{color:#9e3327;}
-/* Crywankface: Paint, with its title bar, menu and blank canvas */
-[data-world="paint"]{--cut:3.1rem;}
-.js-fold [data-world="paint"]:not(.is-open) .paint__title,.js-fold [data-world="paint"]:not(.is-open) .paint__title *,
-.js-fold [data-world="paint"]:not(.is-open) .paint__menu,.js-fold [data-world="paint"]:not(.is-open) .paint__menu *,
-.js-fold [data-world="paint"]:not(.is-open) .paint__canvas{visibility:visible;opacity:1;}
-.js-fold [data-world="paint"]:not(.is-open) .paint__canvas{min-height:100px;}
+/* Crywankface: Paint's bevelled window and white canvas; title bar and menu go while folded */
+.js-fold [data-world="paint"]:not(.is-open) .paint__title,.js-fold [data-world="paint"]:not(.is-open) .paint__menu{display:none;}
+.js-fold [data-world="paint"]:not(.is-open) .paint__canvas{visibility:visible;opacity:1;min-height:6rem;}
 [data-world="paint"] .sec__open{color:#000;font-family:Tahoma,"Segoe UI","MS Sans Serif",Geneva,sans-serif;}
 [data-world="paint"] .sec__t{font-weight:bold;}
 [data-world="paint"] .sec__k{color:#000080;}
@@ -480,6 +528,10 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 [data-world="news"] .sec__t{font-family:var(--news);font-weight:900;}
 [data-world="news"] .sec__k{color:#b23b2e;}
 
+@media(prefers-reduced-motion:reduce){
+  .js-fold .sec{transition:none;}
+  .js-fold .sec:not(.is-open) .sec__open,.fold-past .topbar__fold{animation:none;}
+}
 @media(max-width:820px){
   [data-world="la"] .sec__tk{max-width:none;}
   .js-fold [data-world="la"]:not(.is-open) .la__r{display:none;}
@@ -488,7 +540,7 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
   .js-fold .sec:not(.is-open) .sec__world{max-height:none;}
   .js-fold .sec:not(.is-open) .sec__world *{visibility:visible;}
   .js-fold .sec:not(.is-open) .sec__world > *{opacity:1;}
-  .js-fold .sec__open{display:none;}
+  .js-fold .sec__open,.fold-all,.topbar__fold{display:none !important;}
 }
 
 /* ---------- responsive ---------- */
