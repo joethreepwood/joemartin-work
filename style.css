@@ -366,6 +366,113 @@ main,.topbar,.hero{padding-left:clamp(1rem,4vw,2.5rem);padding-right:clamp(1rem,
 .carousel__dot{width:.7rem;height:.7rem;padding:0;border:1px solid #6ba8d6;background:transparent;cursor:pointer;transition:background .15s,border-color .15s;}
 .carousel__dot[aria-current="true"]{background:#8ecaff;border-color:#8ecaff;}
 
+/* ============ Folded sections (fold.js) ============ */
+/* Under html.js-fold each section starts as a slice of its own world:
+   the card's background and chrome show, its content is hidden, and a
+   title + one-word summary sit on top in that world's type. fold.js opens
+   them in turn on scroll, or on click. Without JS nothing here applies. */
+.js-fold .sec{position:relative;margin:.9rem 0;transition:margin .5s ease;}
+.js-fold .sec.is-open{margin:2.4rem 0;}
+.js-fold .sec .label{display:none;}
+.js-fold .sec__world{--slice:7.5rem;transition:max-height .65s cubic-bezier(.3,.7,.2,1),transform .2s,box-shadow .2s;}
+.js-fold .sec:not(.is-open) .sec__world{max-height:var(--slice);overflow:hidden;}
+.js-fold .sec.is-instant .sec__world{transition:none;}
+.js-fold .sec.is-opening .sec__world{overflow:hidden;}
+/* the slice: background and chrome only */
+.js-fold .sec:not(.is-open) .sec__world *{visibility:hidden;}
+.js-fold .sec__world > *{transition:opacity .45s ease .15s;}
+.js-fold .sec:not(.is-open) .sec__world > *{opacity:0;transition:none;}
+.js-fold .sec:not(.is-open):hover .sec__world{transform:translateY(-2px);}
+
+/* the header that sits on the slice */
+.sec__open{display:none;}
+.js-fold .sec__open{position:absolute;inset:0;z-index:6;display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;
+       padding:var(--cut,0px) clamp(1.1rem,3vw,1.8rem) 0;margin:0;border:0;background:none;text-align:left;cursor:pointer;
+       font:inherit;color:inherit;}
+.js-fold .sec.is-open .sec__open{display:none;}
+.sec__t{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.05;}
+.sec__k{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;}
+.sec__plus{display:grid;place-items:center;width:1.5rem;height:1.5rem;border:1.5px solid currentColor;border-radius:50%;
+       font-family:var(--mono);font-size:.95rem;line-height:1;opacity:.7;transition:transform .2s,opacity .2s;}
+.js-fold .sec__open:hover .sec__plus{transform:rotate(90deg);opacity:1;}
+.js-fold .sec__open:focus-visible{outline-offset:-4px;}
+
+/* ---- each world's slice ---- */
+/* PostHog: the browser bar stays */
+[data-world="ph"]{--cut:2.3rem;}
+.js-fold [data-world="ph"]:not(.is-open) .ph__bar,.js-fold [data-world="ph"]:not(.is-open) .ph__bar *{visibility:visible;opacity:1;}
+[data-world="ph"] .sec__open{color:#17140f;}
+[data-world="ph"] .sec__t{font-family:var(--serif);font-weight:600;}
+[data-world="ph"] .sec__k{color:#cf4200;}
+/* DeskHog: the IKEA strip stays, its words go */
+[data-world="ik"]{--cut:3rem;}
+.js-fold [data-world="ik"]:not(.is-open) .ik__top{visibility:visible;opacity:1;}
+[data-world="ik"] .sec__open{color:#111;}
+[data-world="ik"] .sec__t{font-weight:800;text-transform:uppercase;}
+[data-world="ik"] .sec__k{color:#0058a3;font-weight:600;}
+/* Everybody: torn sheet, ransom letters */
+.js-fold [data-world="zine"]:not(.is-open) .zine__sheet{visibility:visible;opacity:1;}
+[data-world="zine"] .sec__open{--rk:#1b1a1f;--stock:#f8f3e6;--newsprint:#e2ddd0;color:#1b1a1f;padding-top:.3rem;}
+[data-world="zine"] .sec__t{margin:0;font-size:clamp(1.3rem,3vw,1.8rem);}
+[data-world="zine"] .sec__k{color:#5a5560;}
+/* The Vigil: CRT */
+[data-world="crt"] .sec__open{color:#8ecaff;}
+[data-world="crt"] .sec__t{font-family:var(--pixel);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:.02em;}
+[data-world="crt"] .sec__k{color:#8affc0;}
+/* Null Sector: neon tactics */
+[data-world="tac"] .sec__open{color:#cfc7e6;}
+[data-world="tac"] .sec__t{font-family:var(--pixel);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:.03em;
+       background:linear-gradient(90deg,#ff2d95,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* Fractured Skyline: cyberpunk city */
+[data-world="cy"] .sec__open{color:#cfc7e6;}
+[data-world="cy"] .sec__t{font-weight:800;background:linear-gradient(90deg,#ff2d95,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+[data-world="cy"] .sec__k{color:#00e5ff;}
+/* Games preservation: archive */
+[data-world="arc"] .sec__open{color:#2e2a20;}
+[data-world="arc"] .sec__t{font-family:var(--serif);font-weight:600;}
+[data-world="arc"] .sec__k{color:#9e3327;}
+/* Crywankface: Paint, with its title bar, menu and blank canvas */
+[data-world="paint"]{--cut:3.1rem;}
+.js-fold [data-world="paint"]:not(.is-open) .paint__title,.js-fold [data-world="paint"]:not(.is-open) .paint__title *,
+.js-fold [data-world="paint"]:not(.is-open) .paint__menu,.js-fold [data-world="paint"]:not(.is-open) .paint__menu *,
+.js-fold [data-world="paint"]:not(.is-open) .paint__canvas{visibility:visible;opacity:1;}
+.js-fold [data-world="paint"]:not(.is-open) .paint__canvas{min-height:100px;}
+[data-world="paint"] .sec__open{color:#000;font-family:Tahoma,"Segoe UI","MS Sans Serif",Geneva,sans-serif;}
+[data-world="paint"] .sec__t{font-weight:bold;}
+[data-world="paint"] .sec__k{color:#000080;}
+/* Split Decision: quiz yellow */
+[data-world="quiz"] .sec__open{color:#17140f;}
+[data-world="quiz"] .sec__t{font-family:var(--serif);font-weight:600;}
+[data-world="quiz"] .sec__k{color:#4a3f14;}
+/* Laundrapp: app-store blue, with a sliver of the photo */
+.js-fold [data-world="la"]:not(.is-open) .la__r,.js-fold [data-world="la"]:not(.is-open) .la__r img{visibility:visible;opacity:1;}
+[data-world="la"] .sec__open{color:#fff;padding-right:52%;}
+[data-world="la"] .sec__t{font-weight:800;}
+[data-world="la"] .sec__k{color:#e8f5ff;}
+/* Pollen: neon on foliage */
+[data-world="pol"] .sec__open{color:#eafff0;}
+[data-world="pol"] .sec__t{font-family:var(--serif);color:#fff;text-shadow:0 0 6px #b6ffcf,0 0 22px #57e39a,0 0 42px #2fae6e;}
+[data-world="pol"] .sec__k{color:#7fe6a8;}
+/* Unlimited Hyperbole: podcast purple */
+[data-world="pod"] .sec__open{color:#efeaff;}
+[data-world="pod"] .sec__t{font-family:var(--serif);}
+[data-world="pod"] .sec__k{color:#c4b5fd;}
+/* Editorial work: newsprint */
+[data-world="news"] .sec__open{color:#17140f;}
+[data-world="news"] .sec__t{font-family:var(--news);font-weight:900;}
+[data-world="news"] .sec__k{color:#b23b2e;}
+
+@media(max-width:820px){
+  [data-world="la"] .sec__open{padding-right:clamp(1.1rem,3vw,1.8rem);}
+  .js-fold [data-world="la"]:not(.is-open) .la__r{display:none;}
+}
+@media print{
+  .js-fold .sec:not(.is-open) .sec__world{max-height:none;}
+  .js-fold .sec:not(.is-open) .sec__world *{visibility:visible;}
+  .js-fold .sec:not(.is-open) .sec__world > *{opacity:1;}
+  .js-fold .sec__open{display:none;}
+}
+
 /* ---------- responsive ---------- */
 @media(max-width:820px){
   .ph__body,.ik__body,.la,.crt,.quiz,.cy,.paint__canvas,.pol,.arc,.news,.tac,.zine__sheet{grid-template-columns:1fr;}

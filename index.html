@@ -20,7 +20,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=VT323&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261130h">
+  <link rel="stylesheet" href="style.css?v=20261207a">
+  <!-- Folded sections: set before first paint so nothing flashes open.
+       If fold.js never arrives, give up after 4s and show everything open. -->
+  <script>document.documentElement.classList.add('js-fold');setTimeout(function(){if(!window.__fold)document.documentElement.classList.remove('js-fold')},4000);</script>
 </head>
 <body>
 
@@ -33,6 +36,8 @@
     - Section styles live under clearly-labelled blocks in style.css.
     - Shared frame (topbar, hero, section labels, footer) is at the top.
     - Images are in the images folder; two sections embed YouTube.
+    - Sections start folded and open on scroll/click (fold.js); each
+      <section> carries data-title, data-kind (the summary) and data-world.
     - The Vigil carousel is wired up by carousel.js; the Everybody
       zine page-turner by zine.js (pages in images/zine, PDF in files).
     ============================================================
@@ -82,7 +87,7 @@
   <main>
 
     <!-- ============ 01 PostHog — app window ============ -->
-    <section class="sec" id="posthog">
+    <section class="sec" id="posthog" data-title="PostHog" data-kind="Marketing" data-world="ph">
       <div class="label"><span>01</span></div>
       <div class="ph">
         <div class="ph__bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="url" aria-hidden="true">app.posthog.com</span></div>
@@ -109,7 +114,7 @@
     </section>
 
     <!-- ============ 02 DeskHog — IKEA manual ============ -->
-    <section class="sec" id="deskhog">
+    <section class="sec" id="deskhog" data-title="DeskHog" data-kind="Hardware" data-world="ik">
       <div class="label"><span>02</span></div>
       <div class="ik">
         <div class="ik__top"><h2 class="lg">DESKHOG</h2></div>
@@ -128,7 +133,7 @@
     </section>
 
     <!-- ============ 03 Everybody — cut-and-paste photocopied zine (page-turner + zoom in zine.js) ============ -->
-    <section class="sec" id="everybody">
+    <section class="sec" id="everybody" data-title="Everybody" data-kind="Zine" data-world="zine">
       <div class="label"><span>03</span></div>
       <div class="zine">
         <div class="zine__sheet">
@@ -186,7 +191,7 @@
     </section>
 
     <!-- ============ 04 The Vigil — CRT game panel (with carousel) ============ -->
-    <section class="sec" id="vigil">
+    <section class="sec" id="vigil" data-title="The Vigil" data-kind="Game" data-world="crt">
       <div class="label"><span>04</span></div>
       <div class="crt">
         <div class="crt__txt">
@@ -223,7 +228,7 @@
     </section>
 
     <!-- ============ 05 Null Sector — playable in the browser ============ -->
-    <section class="sec" id="null-sector">
+    <section class="sec" id="null-sector" data-title="Null Sector" data-kind="Game" data-world="tac">
       <div class="label"><span>05</span></div>
       <div class="tac">
         <div class="tac__text">
@@ -249,7 +254,7 @@
     </section>
 
     <!-- ============ 06 Fractured Skyline — cyberpunk ============ -->
-    <section class="sec" id="fractured-skyline">
+    <section class="sec" id="fractured-skyline" data-title="Fractured Skyline" data-kind="Game writing" data-world="cy">
       <div class="label"><span>06</span></div>
       <div class="cy">
         <div class="cy__text">
@@ -277,7 +282,7 @@
     </section>
 
     <!-- ============ 07 Games preservation — archive case file ============ -->
-    <section class="sec" id="preservation">
+    <section class="sec" id="preservation" data-title="Games preservation" data-kind="Research" data-world="arc">
       <div class="label"><span>07</span></div>
       <div class="arc">
         <div class="arc__text">
@@ -315,7 +320,7 @@
     </section>
 
     <!-- ============ 08 Crywankface — itch.io page ============ -->
-    <section class="sec" id="crywankface">
+    <section class="sec" id="crywankface" data-title="Crywankface" data-kind="Game" data-world="paint">
       <div class="label"><span>08</span></div>
       <div class="paint">
         <div class="paint__title"><span class="paint__name">crywankface.bmp &ndash; Paint</span><span class="paint__winbtns" aria-hidden="true"><b>_</b><b>&#9633;</b><b>&times;</b></span></div>
@@ -351,7 +356,7 @@
     </section>
 
     <!-- ============ 09 Split Decision — quiz ============ -->
-    <section class="sec" id="split-decision">
+    <section class="sec" id="split-decision" data-title="Split Decision" data-kind="Game writing" data-world="quiz">
       <div class="label"><span>09</span></div>
       <div class="quiz">
         <div class="quiz__text">
@@ -391,7 +396,7 @@
     </section>
 
     <!-- ============ 10 Laundrapp — app store card ============ -->
-    <section class="sec" id="laundrapp">
+    <section class="sec" id="laundrapp" data-title="Laundrapp" data-kind="Marketing" data-world="la">
       <div class="label"><span>10</span></div>
       <div class="la">
         <div class="la__l">
@@ -418,7 +423,7 @@
     </section>
 
     <!-- ============ 11 Pollen — neon on foliage ============ -->
-    <section class="sec" id="pollen">
+    <section class="sec" id="pollen" data-title="Pollen" data-kind="Marketing" data-world="pol">
       <div class="label"><span>11</span></div>
       <div class="pol">
         <div class="pol__in">
@@ -443,7 +448,7 @@
     </section>
 
     <!-- ============ 12 Unlimited Hyperbole — podcast player ============ -->
-    <section class="sec" id="hyperbole">
+    <section class="sec" id="hyperbole" data-title="Unlimited Hyperbole" data-kind="Podcast" data-world="pod">
       <div class="label"><span>12</span></div>
       <div class="pod">
         <div class="pod__player">
@@ -483,7 +488,7 @@
     </section>
 
     <!-- ============ 13 Editorial work — newsprint ============ -->
-    <section class="sec" id="editorial">
+    <section class="sec" id="editorial" data-title="Editorial work" data-kind="Journalism" data-world="news">
       <div class="label"><span>13</span></div>
       <div class="news">
         <div class="news__body">
@@ -529,6 +534,7 @@
 
   <script src="carousel.js?v=20260729g" defer></script>
   <script src="zine.js?v=20261130b" defer></script>
+  <script src="fold.js?v=20261207a" defer></script>
   <script src="analytics.js?v=20261130a" defer></script>
 </body>
 </html>
